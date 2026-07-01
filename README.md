@@ -1,163 +1,240 @@
-# 📚 Automatic Timetable Scheduler
+# Automatic Timetable Scheduler
 
-> An intelligent, full-stack timetable scheduling system for schools and colleges with drag-and-drop interface, real-time synchronization, and advanced conflict resolution.
+A comprehensive, intelligent timetable scheduling system for schools and colleges with automated conflict resolution, real-time notifications, and multi-platform support.
 
-## 🎯 Features
+## 📋 Project Overview
 
-### Core Functionality
-- **Smart Timetable Generation**: Automatic scheduling with conflict detection
-- **Drag-and-Drop Interface**: Intuitive UI for faculty and room management
-- **Subject Teachers Management**: Display teacher availability and prevent conflicts
-- **Role-Based Access Control**: Separate dashboards for Admins, Department Heads, and Teachers
-- **Multi-Institution Support**: Manage multiple schools/colleges in one system
+The Automatic Timetable Scheduler is an enterprise-grade application designed to streamline the complex process of creating and managing academic timetables. It eliminates scheduling conflicts, manages resource allocation, and provides real-time notifications to all stakeholders.
 
-### Advanced Features
-- **PDF Report Export**: Generate and download timetables as PDF files
-- **Google Calendar Integration**: Sync schedules with Google Calendar
-- **Offline Access**: Service Worker support for offline functionality
-- **Real-Time Notifications**: Alert system for schedule changes and conflicts
-- **Substitute Teacher Assignment**: Auto-notify substitutes when teachers are absent
-- **Availability Management**: Track teacher availability and room bookings
-- **Conflict Resolution**: Automatic detection and prevention of scheduling conflicts
-- **Audit Trail**: Track all schedule modifications
+### Key Features
 
----
+- **Intelligent Scheduling**: Automatic conflict detection and resolution
+- **Drag-and-Drop Interface**: Intuitive faculty and room management
+- **Teacher Availability Tracking**: Real-time availability status with emergency substitutions
+- **Multi-Role Access Control**: Role-based authentication (Admin, Department Head, Faculty, Student)
+- **Google Calendar Integration**: Seamless sync with Google Calendar
+- **Notification System**: Real-time alerts for schedule changes
+- **PDF Export**: Generate comprehensive reports and schedules
+- **Offline Support**: Service worker for offline access and sync
+- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile
+- **Emergency Management**: Automatic substitute teacher notification for absences
 
-## 📋 Project Structure
+## 🏗️ Architecture Overview
 
 ```
-AutomaticTimetableScheduler/
-├── backend/                          # Java Spring Boot Backend
-│   ├── src/
-│   │   ├── main/java/
-│   │   │   └── com/timetable/
-│   │   │       ├── controller/       # REST Controllers
-│   │   │       ├── service/          # Business Logic
-│   │   │       ├── repository/       # Database Layer
-│   │   │       ├── model/            # Entity Classes
-│   │   │       ├── dto/              # Data Transfer Objects
-│   │   │       ├── config/           # Configuration Classes
-│   │   │       ├── security/         # Authentication & Authorization
-│   │   │       ├── util/             # Utility Classes
-│   │   │       └── TimetableSchedulerApplication.java
-│   │   └── resources/
-│   │       ├── application.yml       # Configuration
-│   │       └── db/migration/         # Database scripts
-│   ├── pom.xml                       # Maven Dependencies
-│   └── README.md
+┌─────────────────────────────────────────────────────┐
+│                   Frontend Layer                     │
+│  React.js + TypeScript + Tailwind CSS              │
+│  Drag-Drop (React-DnD)  Service Worker  Redux      │
+└─────────────────────────────────────────────────────┘
+                          ↕
+                    REST API Layer
+                 (Spring Boot - Port 8080)
+                          ↕
+┌─────────────────────────────────────────────────────┐
+│                   Backend Layer                      │
+│  Spring Boot + Spring Security + JPA/Hibernate     │
+│  JWT Authentication  RESTful APIs  WebSocket        │
+└─────────────────────────────────────────────────────┘
+                          ↕
+┌─────────────────────────────────────────────────────┐
+│                  Database Layer                      │
+│  PostgreSQL (or MySQL) with optimized schema       │
+│  Indexes for O(1) lookups  Constraints              │
+└─────────────────────────────────────────────────────┘
+```
+
+## 📁 Project Structure
+
+```
+timetable-scheduler/
+├── README.md (this file)
+├── ARCHITECTURE.md
+├── SETUP.md
 │
-├── frontend/                         # React Frontend
-│   ├── public/
+├── backend/                          # Java/Spring Boot
+│   ├── pom.xml
 │   ├── src/
-│   │   ├── components/
-│   │   │   ├── Auth/
-│   │   │   ├── Dashboard/
-│   │   │   ├── Timetable/
-│   │   │   ├── Faculty/
-│   │   │   ├── Rooms/
-│   │   │   ├── Notifications/
-│   │   │   └── Common/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── utils/
-│   │   ├── hooks/
-│   │   ├── context/
-│   │   ├── styles/
-│   │   ├── App.js
-│   │   └── index.js
-│   ├── public/service-worker.js      # Offline Support
+│   │   ├── main/
+│   │   │   ├── java/com/scheduler/
+│   │   │   │   ├── config/              # Spring Config, Security, WebSocket
+│   │   │   │   ├── controller/          # REST API Controllers
+│   │   │   │   ├── service/             # Business Logic
+│   │   │   │   ├── repository/          # Database Access (JPA)
+│   │   │   │   ├── model/               # JPA Entities
+│   │   │   │   ├── dto/                 # Data Transfer Objects
+│   │   │   │   ├── exception/           # Custom Exceptions
+│   │   │   │   ├── util/                # Utility Classes
+│   │   │   │   ├── scheduler/           # Scheduling Algorithms
+│   │   │   │   └── SchedulerApplication.java
+│   │   │   └── resources/
+│   │   │       ├── application.yml      # Main Config
+│   │   │       ├── application-dev.yml  # Dev Config
+│   │   │       ├── application-prod.yml # Prod Config
+│   │   │       └── db/migration/        # Liquibase/Flyway Scripts
+│   │   └── test/                        # Unit & Integration Tests
+│   └── Dockerfile
+│
+├── frontend/                         # React/TypeScript
 │   ├── package.json
-│   └── README.md
+│   ├── tsconfig.json
+│   ├── vite.config.ts               # Vite Configuration
+│   ├── public/
+│   │   ├── index.html
+│   │   ├── manifest.json            # PWA Manifest
+│   │   └── service-worker.js        # Offline Support
+│   ├── src/
+│   │   ├── pages/                   # Page Components
+│   │   │   ├── Login.tsx
+│   │   │   ├── Dashboard.tsx
+│   │   │   ├── TimetableBuilder.tsx # Main Scheduler
+│   │   │   ├── TeacherManagement.tsx
+│   │   │   ├── RoomManagement.tsx
+│   │   │   ├── Reports.tsx
+│   │   │   └── Settings.tsx
+│   │   ├── components/              # Reusable Components
+│   │   │   ├── Scheduler/
+│   │   │   │   ├── SchedulerGrid.tsx
+│   │   │   │   ├── DragDropScheduler.tsx
+│   │   │   │   ├── TeacherAvailability.tsx
+│   │   │   │   └── ConflictResolver.tsx
+│   │   │   ├── Notifications/
+│   │   │   │   ├── NotificationPanel.tsx
+│   │   │   │   ├── NotificationBell.tsx
+│   │   │   │   └── NotificationCenter.tsx
+│   │   │   ├── Auth/
+│   │   │   │   ├── ProtectedRoute.tsx
+│   │   │   │   ├── RoleBasedAccess.tsx
+│   │   │   │   └── LoginForm.tsx
+│   │   │   └── Common/
+│   │   │       ├── Header.tsx
+│   │   │       ├── Sidebar.tsx
+│   │   │       ├── Modal.tsx
+│   │   │       └── LoadingSpinner.tsx
+│   │   ├── hooks/                   # Custom React Hooks
+│   │   │   ├── useAuth.ts
+│   │   │   ├── useTimetable.ts
+│   │   │   ├── useNotifications.ts
+│   │   │   └── useGoogleCalendar.ts
+│   │   ├── services/                # API Services
+│   │   │   ├── api.ts               # Axios Instance
+│   │   │   ├── authService.ts
+│   │   │   ├── schedulerService.ts
+│   │   │   ├── notificationService.ts
+│   │   │   └── googleCalendarService.ts
+│   │   ├── store/                   # Redux Store
+│   │   │   ├── store.ts
+│   │   │   ├── slices/
+│   │   │   │   ├── authSlice.ts
+│   │   │   │   ├── schedulerSlice.ts
+│   │   │   │   ├── notificationSlice.ts
+│   │   │   │   └── uiSlice.ts
+│   │   │   └── middleware/
+│   │   ├── types/                   # TypeScript Type Definitions
+│   │   │   └── index.ts
+│   │   ├── styles/                  # Global Styles
+│   │   │   ├── globals.css
+│   │   │   ├── variables.css
+│   │   │   └── animations.css
+│   │   ├── utils/                   # Utility Functions
+│   │   │   ├── dateUtils.ts
+│   │   │   ├── validation.ts
+│   │   │   └── exportUtils.ts
+│   │   ├── App.tsx
+│   │   └── main.tsx
+│   ├── Dockerfile
+│   └── .dockerignore
 │
-├── database/
-│   ├── schema.sql                    # Database Schema
-│   ├── initial-data.sql              # Sample Data
-│   └── migration/
-│
+├── docker-compose.yml
+├── .gitignore
 └── docs/
     ├── API_DOCUMENTATION.md
-    ├── DATABASE_DESIGN.md
-    └── ARCHITECTURE.md
+    ├── DATABASE_SCHEMA.md
+    ├── SETUP_INSTRUCTIONS.md
+    └── DEPLOYMENT.md
 ```
 
----
+## 🛠️ Technology Stack
 
-## 🛠️ Tech Stack
+### Backend
+- **Framework**: Spring Boot 3.x
+- **Language**: Java 17+
+- **ORM**: Spring Data JPA + Hibernate
+- **Database**: PostgreSQL 14+ (or MySQL 8.0+)
+- **Authentication**: Spring Security + JWT
+- **Real-time**: WebSocket (Spring WebSocket)
+- **Email**: Spring Mail
+- **Task Scheduling**: Spring Scheduler
+- **PDF Generation**: iText / Apache PDFBox
+- **Testing**: JUnit 5, Mockito, TestContainers
+- **Build Tool**: Maven
 
-| Component | Technology | Version |
-|-----------|-----------|---------|
-| **Backend** | Java Spring Boot | 3.1+ |
-| **Frontend** | React + Redux | 18.0+ |
-| **Database** | PostgreSQL / MySQL | 13+ / 8.0+ |
-| **Authentication** | JWT + Spring Security | Latest |
-| **API** | RESTful + WebSocket | HTTP/2 |
-| **PDF Export** | iText / PDFBox | Latest |
-| **Calendar API** | Google Calendar API | v3 |
-| **Offline** | Service Worker | W3C Standard |
-| **UI Components** | Material-UI / React-DnD | Latest |
-| **Messaging** | WebSocket (Spring) | Latest |
+### Frontend
+- **Framework**: React 18.x
+- **Language**: TypeScript 5.x
+- **Styling**: Tailwind CSS + Shadcn/ui
+- **State Management**: Redux Toolkit
+- **Drag-Drop**: React-DnD
+- **HTTP Client**: Axios
+- **Form Handling**: React Hook Form
+- **Validation**: Zod
+- **PWA**: Service Workers
+- **Build Tool**: Vite
+- **Package Manager**: npm/yarn
 
----
+### Infrastructure
+- **Containerization**: Docker + Docker Compose
+- **API Documentation**: Swagger/OpenAPI 3.0
 
-## 📊 Database Comparison: PostgreSQL vs MySQL
+## 📋 Database Schema (PostgreSQL/MySQL)
 
-| Feature | PostgreSQL | MySQL |
-|---------|-----------|-------|
-| **ACID Compliance** | Full Support | Full Support (InnoDB) |
-| **JSON Support** | Native (Advanced) | Basic |
-| **Advanced Data Types** | Arrays, Ranges, HStore | Limited |
-| **Full-Text Search** | Excellent | Good |
-| **Performance** | Excellent (Complex Queries) | Good (Simple Queries) |
-| **Scalability** | Excellent | Good |
-| **Community** | Strong | Very Large |
-| **Learning Curve** | Moderate | Easier |
-
-**Recommendation**: **PostgreSQL** - Better for complex timetable queries and advanced features.
-
----
+### Core Tables
+- **users** - User accounts with roles
+- **roles** - Permission definitions
+- **departments** - Academic departments
+- **subjects** - Course subjects
+- **teachers** - Faculty members with availability
+- **rooms** - Classroom/lab information
+- **timetables** - Master schedule records
+- **schedule_slots** - Individual time slots
+- **attendance** - Teacher presence tracking
+- **notifications** - System notifications
+- **google_calendar_sync** - Calendar integration
+- **audit_logs** - Activity tracking
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-```bash
-# Java
-Java 17+
-
-# Node.js & npm
-Node.js 16+
-npm 8+
-
-# Database
-PostgreSQL 13+ OR MySQL 8.0+
-
-# Tools
-Maven 3.8+
-Git 2.30+
-```
+- Java 17+
+- Node.js 16+
+- PostgreSQL 14+ (or MySQL 8.0+)
+- Docker & Docker Compose (optional)
+- Git
 
 ### Backend Setup
 
 ```bash
+# Navigate to backend directory
 cd backend
 
-# Install dependencies
-mvn clean install
+# Configure application.yml
+cp src/main/resources/application.yml.example src/main/resources/application.yml
+# Edit application.yml with your database credentials
 
-# Configure database
-# Edit src/main/resources/application.yml
+# Build the project
+mvn clean build
 
-# Run migrations
-mvn flyway:migrate
-
-# Start the server
+# Run the application
 mvn spring-boot:run
 
-# API runs on: http://localhost:8080
+# Access API documentation
+# http://localhost:8080/swagger-ui.html
 ```
 
 ### Frontend Setup
 
 ```bash
+# Navigate to frontend directory
 cd frontend
 
 # Install dependencies
@@ -165,280 +242,135 @@ npm install
 
 # Create .env file
 cp .env.example .env
-
-# Configure environment variables
-# Update API_BASE_URL=http://localhost:8080
+# Configure API_BASE_URL and other variables
 
 # Start development server
-npm start
+npm run dev
 
-# App runs on: http://localhost:3000
+# Build for production
+npm run build
 ```
 
----
+### Using Docker Compose
 
-## 🔐 Authentication & Authorization
+```bash
+# Navigate to root directory
+cd timetable-scheduler
 
-### Roles & Permissions
+# Start all services
+docker-compose up -d
 
-| Role | Permissions |
-|------|------------|
-| **Admin** | Full system access, user management, institution configuration |
-| **Department Head** | Manage department timetables, faculty, rooms |
-| **Faculty** | View own schedule, mark availability, submit change requests |
-| **Student** | View timetables, sync to calendar |
+# Access the application
+# Frontend: http://localhost:3000
+# Backend API: http://localhost:8080
+# PostgreSQL: localhost:5432
 
----
+# View logs
+docker-compose logs -f
 
-## 📱 Key Modules
+# Stop services
+docker-compose down
+```
 
-### 1. **Authentication Module**
-- JWT-based authentication
-- Role-based access control
-- Secure password management
-- Session management
+## 📚 Key Features Documentation
 
-### 2. **Timetable Management**
-- Automatic schedule generation
-- Drag-and-drop interface
-- Conflict detection & resolution
-- Schedule versioning
+### 1. **Role-Based Access Control**
+- Admin: Full system access
+- Department Head: Department management
+- Faculty: Personal schedule view, availability updates
+- Student: View timetables, calendar integration
 
-### 3. **Faculty Management**
-- Teacher profiles with credentials
-- Availability management
-- Subject assignments
-- Substitute teacher mapping
+### 2. **Automatic Conflict Detection**
+- Teacher double-booking prevention
+- Room availability checking
+- Student class overlap detection
+- Automatic resolution suggestions
 
-### 4. **Room Management**
-- Room capacity tracking
-- Availability calendar
-- Resource allocation
+### 3. **Drag-and-Drop Scheduling**
+- Visual grid-based timetable
+- Drag slots to reassign
+- Real-time validation
+- Undo/Redo functionality
+
+### 4. **Teacher Availability Management**
+- Weekly availability templates
+- Emergency status indicators
+- Substitute teacher pool
+- Auto-notification on absence
 
 ### 5. **Notification System**
-- Real-time notifications via WebSocket
+- Real-time WebSocket updates
 - Email notifications
-- Push notifications
-- Notification preferences
+- In-app notifications
+- Google Calendar sync notifications
 
-### 6. **Google Calendar Integration**
-- OAuth2 authentication
-- Two-way sync
-- Event management
+### 6. **PDF Export**
+- Individual timetables
+- Department schedules
+- Class schedules
+- Custom reports with filters
 
 ### 7. **Offline Support**
-- Service Worker for offline access
-- Local data caching
-- Sync when online
+- Service Worker caching
+- Offline schedule viewing
+- Queue for offline submissions
+- Auto-sync when online
 
-### 8. **PDF Export**
-- Multi-format export
-- Custom templates
-- Batch generation
+### 8. **Google Calendar Integration**
+- OAuth 2.0 authentication
+- Two-way sync
+- Automatic event updates
+- Duplicate event prevention
 
----
+## 🔐 Security Features
 
-## 🔌 API Endpoints Overview
+- JWT-based authentication
+- Role-based authorization
+- CORS configuration
+- CSRF protection
+- Input validation and sanitization
+- SQL injection prevention (JPA)
+- Rate limiting
+- Secure password hashing (BCrypt)
+- Audit logging
 
-### Authentication
-```
-POST   /api/auth/register       - Register new user
-POST   /api/auth/login          - Login
-POST   /api/auth/refresh        - Refresh token
-POST   /api/auth/logout         - Logout
-```
+## 📊 API Endpoints Summary
 
-### Timetables
-```
-GET    /api/timetables          - List all timetables
-POST   /api/timetables          - Create timetable
-PUT    /api/timetables/{id}     - Update timetable
-DELETE /api/timetables/{id}     - Delete timetable
-GET    /api/timetables/{id}/conflicts - Get conflicts
-POST   /api/timetables/{id}/generate  - Auto-generate schedule
-```
+- **Authentication**: `/api/auth/*`
+- **Timetable Management**: `/api/timetables/*`
+- **Teacher Management**: `/api/teachers/*`
+- **Room Management**: `/api/rooms/*`
+- **Notifications**: `/api/notifications/*`
+- **Reports & Export**: `/api/reports/*`
 
-### Faculty
-```
-GET    /api/faculty             - List faculty
-POST   /api/faculty             - Add faculty
-PUT    /api/faculty/{id}        - Update faculty
-DELETE /api/faculty/{id}        - Delete faculty
-PUT    /api/faculty/{id}/availability - Update availability
-GET    /api/faculty/{id}/schedule - Get faculty schedule
-```
-
-### Rooms
-```
-GET    /api/rooms               - List rooms
-POST   /api/rooms               - Add room
-PUT    /api/rooms/{id}          - Update room
-GET    /api/rooms/{id}/availability - Room availability
-```
-
-### Notifications
-```
-GET    /api/notifications       - Get notifications
-POST   /api/notifications/{id}/read - Mark as read
-PUT    /api/notifications/{id}/subscribe - Subscribe to type
-```
-
-### Export
-```
-POST   /api/export/pdf          - Generate PDF
-POST   /api/export/excel        - Generate Excel
-GET    /api/export/status/{id}  - Check export status
-```
-
----
-
-## 🔄 WebSocket Events
-
-### Real-Time Updates
-```javascript
-// Client connects
-socket.emit('subscribe', { timetableId: '123' })
-
-// Server broadcasts
-socket.emit('schedule-updated', { data })
-socket.emit('teacher-unavailable', { data })
-socket.emit('conflict-detected', { data })
-socket.emit('schedule-exported', { data })
-```
-
----
-
-## 📦 Installation & Deployment
-
-### Development Deployment
-```bash
-# Terminal 1: Backend
-cd backend && mvn spring-boot:run
-
-# Terminal 2: Frontend
-cd frontend && npm start
-```
-
-### Production Deployment
-
-**Backend**
-```bash
-# Build JAR
-mvn clean package -DskipTests
-
-# Deploy to server
-java -jar target/timetable-scheduler-1.0.0.jar
-```
-
-**Frontend**
-```bash
-# Build
-npm run build
-
-# Deploy to CDN/Static host
-# Or use Docker
-docker build -t timetable-frontend .
-docker run -p 3000:3000 timetable-frontend
-```
-
-**Docker Compose**
-```bash
-docker-compose up -d
-```
-
----
-
-## 🔒 Security Features
-
-- **JWT Authentication**: Stateless, secure token-based auth
-- **HTTPS/TLS**: All communications encrypted
-- **CORS Configuration**: Restricted cross-origin requests
-- **Input Validation**: Server-side validation for all inputs
-- **SQL Injection Prevention**: Parameterized queries
-- **XSS Protection**: React's built-in protection + CSP headers
-- **Rate Limiting**: API rate limiting per user
-- **Audit Logging**: Track all system changes
-
----
-
-## 📊 Database Schema Highlights
-
-### Key Tables
-- **Users**: User accounts and profiles
-- **Institutions**: School/College information
-- **Departments**: Department details
-- **Subjects**: Course/Subject information
-- **Faculty**: Teacher information and qualifications
-- **Rooms**: Classroom/Lab details
-- **TimeSlots**: Available time slots
-- **Schedules**: Generated timetable entries
-- **Availability**: Faculty and room availability
-- **Notifications**: User notifications
-- **AuditLog**: System audit trail
-- **SubstituteTeachers**: Substitute mapping
-
----
+*Complete API documentation available in API_DOCUMENTATION.md*
 
 ## 🧪 Testing
 
-### Backend
 ```bash
+# Backend Tests
 cd backend
 mvn test
-```
 
-### Frontend
-```bash
+# Frontend Tests
 cd frontend
 npm test
+npm run test:coverage
 ```
 
----
+## 📦 Deployment
 
-## 📖 Documentation
-
-- **[API Documentation](./docs/API_DOCUMENTATION.md)** - Complete API reference
-- **[Database Design](./docs/DATABASE_DESIGN.md)** - ER diagrams and schema details
-- **[Architecture Guide](./docs/ARCHITECTURE.md)** - System architecture and design patterns
-
----
+See DEPLOYMENT.md for comprehensive deployment instructions for:
+- Docker Deployment
+- Kubernetes
+- AWS/GCP/Azure
+- Traditional Server Setup
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create feature branch: `git checkout -b feature/amazing-feature`
-3. Commit changes: `git commit -m 'Add amazing feature'`
-4. Push to branch: `git push origin feature/amazing-feature`
+2. Create feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit changes (`git commit -m 'Add AmazingFeature'`)
+4. Push to branch (`git push origin feature/AmazingFeature`)
 5. Open Pull Request
 
----
-
-
-## 👥 Support
-
-- **Issues**: [GitHub Issues](https://github.com/yourusername/timetable-scheduler/issues)
-
-- **Documentation**: [Wiki](https://github.com/yourusername/timetable-scheduler/wiki)
-
----
-
-## 🎓 About
-
-Developed for educational institutions to streamline timetable management with intelligent automation and user-friendly interface.
-
-**Version**: 1.0.0  
-**Last Updated**: 2026  
-**Author**: Shreyash Jokare
-
----
-
-## 🔮 Roadmap
-
-- [ ] Mobile App (React Native)
-- [ ] AI-powered schedule optimization
-- [ ] Multi-language support
-- [ ] Advanced analytics & reporting
-- [ ] Video conferencing integration
-- [ ] Parent portal
-- [ ] Attendance integration
-- [ ] Grade integration
